@@ -2036,46 +2036,63 @@ function applyThemeColors(colorsObj) {
 
 // 3. Central UI updater
 // Central UI updater
+
+function updateFavicon(eventName) {
+    const faviconName = eventName === "None" || eventName === "No Event"
+        ? "mammoticon.png"
+        : `${eventName}.png`;
+
+    const faviconPath = `./images/important/Favicons/${faviconName}`;
+
+    let link = document.querySelector("link[rel='icon']");
+
+    if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
+    }
+
+    link.type = "image/png";
+    link.href = faviconPath;
+}
+
+
 function setEventUI(eventObj) {
     // console.log(`Setting UI for: ${eventObj.eventName}`);
-    
-    if(eventObj === defaultBackground) {
-        let faviconPath = `images/important/Favicons/${eventObj.eventName}.png`;
-        faviconPath = "images/important/Favicons/mammoticon.png";
 
-        // Find the existing favicon tag, or create a new one
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-            link = document.createElement('link');
-            link.rel = 'icon';
-            document.head.appendChild(link);
-        }
-        link.href = faviconPath;
+    // 1. Set Favicon
+    const faviconName =
+        eventObj === defaultBackground || eventObj.eventName === "None"
+            ? "mammoticon.png"
+            : `${eventObj.eventName}.png`;
 
-    } else {
-        // 1. Set Background
-        document.body.style.backgroundImage = `url('${eventObj.img}')`;
-        document.getElementById('title').innerHTML = `MSM Combo Finder <br> ❖ ${eventObj.eventName} ❖`
-        
-        // 2. Set Theme Colors
-        applyThemeColors(eventObj.colors);
+    const faviconPath = `./images/important/Favicons/${faviconName}`;
 
-        // 3. Set Favicon
-        let faviconPath = `images/important/Favicons/${eventObj.eventName}.png`;
-        if (eventObj.eventName === "None") {
-            faviconPath = "images/important/Favicons/mammoticon.png";
-        }
+    let link = document.querySelector("link[rel~='icon']");
 
-        // Find the existing favicon tag, or create a new one
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-            link = document.createElement('link');
-            link.rel = 'icon';
-            document.head.appendChild(link);
-        }
-        link.href = faviconPath;
+    if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
     }
+
+    link.type = "image/png";
+    link.href = faviconPath;
+
+    // 2. Handle Default Background
+    if (eventObj === defaultBackground) {
+        return;
+    }
+
+    // 3. Set Background
+    document.body.style.backgroundImage = `url('${eventObj.img}')`;
+    document.getElementById('title').innerHTML =
+        `MSM Combo Finder <br> ❖ ${eventObj.eventName} ❖`;
+
+    // 4. Set Theme Colors
+    applyThemeColors(eventObj.colors);
 }
+
 // 4. Testing Function for Developer Console
 // Open your console and type: testEvent("Echoes of Eco")
 function testEvent(eventName) {
